@@ -1,0 +1,266 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f0f;--ink2:#444;--ink3:#888;
+  --bg:#f7f6f2;--card:#fff;--border:#e5e4de;
+  --blue:#1a3a6b;--blue-l:#e8edf7;
+  --green:#1a6b3a;--green-l:#e8f7ed;
+  --amber:#7a4a00;--amber-l:#fdf3e0;
+  --red:#6b1a1a;--red-l:#f7e8e8;
+  --teal:#0a5a4a;--teal-l:#e0f5f0;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --ink:#f0efe9;--ink2:#b0afa8;--ink3:#666;
+    --bg:#181815;--card:#222220;--border:#333330;
+    --blue-l:#1a2a45;--green-l:#0d2e1a;
+    --amber-l:#2e1e00;--red-l:#2e0d0d;--teal-l:#071e1a;
+  }
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);padding:24px 20px 40px;}
+h1,h2,h3{font-family:'Syne',sans-serif;}
+
+.header{margin-bottom:32px;}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+.title{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;color:var(--ink);line-height:1.1;}
+.subtitle{font-size:13px;color:var(--ink3);margin-top:6px;}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px;}
+.kpi{border-radius:14px;padding:16px 14px;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden;cursor:default;transition:transform .15s;}
+.kpi:hover{transform:translateY(-2px);}
+.kpi-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+.kpi-val{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;line-height:1;margin:8px 0 4px;}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);}
+.kpi-pct{font-size:12px;color:var(--ink3);margin-top:4px;}
+
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.card-head{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.card-body{padding:16px 20px;}
+
+.chart-wrap{position:relative;width:100%;height:200px;}
+
+.list-scroll{max-height:220px;overflow-y:auto;scrollbar-width:thin;}
+.commune-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.commune-row:last-child{border-bottom:none;}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.commune-name{flex:1;color:var(--ink);}
+.status-pill{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;}
+
+.full-card{grid-column:1/-1;}
+.tab-row{display:flex;gap:6px;padding:14px 20px 0;}
+.tab{font-size:12px;padding:6px 14px;border-radius:8px 8px 0 0;border:1px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif;background:transparent;color:var(--ink3);transition:all .15s;}
+.tab.active{background:var(--card);border-color:var(--border);border-bottom-color:var(--card);color:var(--ink);font-weight:500;}
+.tab-content{padding:16px 20px;}
+
+.search-row{display:flex;gap:8px;margin-bottom:12px;}
+.search-row input{flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:13px;font-family:'DM Sans',sans-serif;}
+.search-row input:focus{outline:none;border-color:var(--ink3);}
+
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);text-align:left;padding:6px 10px;border-bottom:2px solid var(--border);}
+td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--ink);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink3);margin-bottom:10px;}
+.legend span{display:flex;align-items:center;gap:5px;}
+.legend-dot{width:10px;height:10px;border-radius:50%;}
+</style>
+
+<div class="header">
+  <div class="eyebrow">Département de Dakar</div>
+  <div class="title">Suivi des Communes</div>
+  <div class="subtitle">Tableau de bord — état des contacts et réponses</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="kpi-accent" style="background:#1a3a6b;"></div>
+    <div class="kpi-label">Identifiées</div>
+    <div class="kpi-val" style="color:#1a3a6b;">49</div>
+    <div class="kpi-pct">total de référence</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-accent" style="background:#0a5a4a;"></div>
+    <div class="kpi-label">Contactées</div>
+    <div class="kpi-val" style="color:#0a5a4a;">28</div>
+    <div class="kpi-pct">57% des identifiées</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-accent" style="background:#1a6b3a;"></div>
+    <div class="kpi-label">Ont répondu</div>
+    <div class="kpi-val" style="color:#1a6b3a;">17</div>
+    <div class="kpi-pct">61% des contactées</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-accent" style="background:#b45309;"></div>
+    <div class="kpi-label">Sans réponse</div>
+    <div class="kpi-val" style="color:#b45309;">11</div>
+    <div class="kpi-pct">39% des contactées</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-accent" style="background:#991b1b;"></div>
+    <div class="kpi-label">Non contactées</div>
+    <div class="kpi-val" style="color:#991b1b;">21</div>
+    <div class="kpi-pct">43% des identifiées</div>
+  </div>
+</div>
+
+<div class="main-grid">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">Répartition globale</span>
+    </div>
+    <div class="card-body">
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#1a6b3a;"></span>Ont répondu (17)</span>
+        <span><span class="legend-dot" style="background:#b45309;"></span>Sans réponse (11)</span>
+        <span><span class="legend-dot" style="background:#991b1b;"></span>Non contactées (21)</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="pieChart" role="img" aria-label="Graphique en secteurs : 17 communes ont répondu, 11 sans réponse, 21 non contactées.">17 ont répondu, 11 sans réponse, 21 non contactées.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">Entonnoir de contact</span>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap">
+        <canvas id="barChart" role="img" aria-label="Graphique en barres : 49 identifiées, 28 contactées, 17 ont répondu.">49 identifiées, 28 contactées, 17 répondu.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card full-card">
+    <div class="tab-row">
+      <button class="tab active" onclick="showTab(0)">Toutes (49)</button>
+      <button class="tab" onclick="showTab(1)">Ont répondu (17)</button>
+      <button class="tab" onclick="showTab(2)">Sans réponse (11)</button>
+      <button class="tab" onclick="showTab(3)">Non contactées (21)</button>
+    </div>
+    <div class="tab-content">
+      <div class="search-row">
+        <input type="text" id="search" placeholder="Rechercher une commune..." oninput="filterTable()">
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="mainTable">
+          <thead><tr><th>#</th><th>Commune</th><th>Contactée</th><th>A répondu</th><th>Statut</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const identifiees=[
+  "Gorée","Dakar-Plateau","Gueule Tapée-Fass-Colobane","Fann-Point E-Amitié","Médina",
+  "Grand-Dakar","Biscuiterie","Dieupeul-Derklé","Hann-Bel-Air","Sicap Liberté","HLM",
+  "Mermoz-Sacré-Cœur","Ouakam","Ngor","Yoff","Grand-Yoff","Patte d'Oie",
+  "Parcelles Assainies","Cambérène","Gold Sud","Wakhinane Nimzatt","Mbao","Diam Sicap Mbao",
+  "Thiaroye sur Mer","Ville de Pikine","Pikine Ouest","Pikine Nord","Malika","Yeumbeul Sud",
+  "Keur Massar Nord","Jaxaay-Parcelles","Ville de Rufisque","Diamniadio","Yène",
+  "Tivaouane Peulh-Niaga","Bambylor","Sangalkam","Sébikotane","Sendou","Bargny","Mbour",
+  "Saly Portudal","Ngaparou","Somone","Popenguine-Ndayane","Sindia","Malicounda","Diass","Nguékhokh"
+];
+const repondu=["Gorée","Gueule Tapée-Fass-Colobane","Fann-Point E-Amitié","Grand-Dakar","Sicap Liberté","Grand-Yoff","Parcelles Assainies","Wakhinane Nimzatt","Mbao","Pikine Ouest","Ville de Rufisque","Diamniadio","Saly Portudal","Nguékhokh","Ouakam","Keur Massar Nord","Hann-Bel-Air"];
+const sansRep=["Médina","Biscuiterie","Dieupeul-Derklé","Mermoz-Sacré-Cœur","Patte d'Oie","Cambérène","Gold Sud","Diam Sicap Mbao","Pikine Nord","Yeumbeul Sud","Bargny"];
+const contactees=[...repondu,...sansRep];
+
+function getStatus(c){
+  if(repondu.includes(c))return{label:"A répondu",bg:"#dcfce7",color:"#1a6b3a",dot:"#1a6b3a"};
+  if(sansRep.includes(c))return{label:"Sans réponse",bg:"#fef3c7",color:"#92400e",dot:"#b45309"};
+  return{label:"Non contactée",bg:"#fee2e2",color:"#7f1d1d",dot:"#991b1b"};
+}
+
+let currentTab=0;
+let currentData=identifiees;
+
+function showTab(n){
+  currentTab=n;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  if(n===0)currentData=identifiees;
+  else if(n===1)currentData=repondu;
+  else if(n===2)currentData=sansRep;
+  else currentData=identifiees.filter(c=>!contactees.includes(c));
+  document.getElementById('search').value='';
+  renderTable(currentData);
+}
+
+function filterTable(){
+  const q=document.getElementById('search').value.toLowerCase();
+  renderTable(currentData.filter(c=>c.toLowerCase().includes(q)));
+}
+
+function renderTable(data){
+  const tb=document.getElementById('tableBody');
+  tb.innerHTML=data.map((c,i)=>{
+    const s=getStatus(c);
+    const cont=contactees.includes(c);
+    return `<tr>
+      <td style="color:var(--ink3);font-size:12px;">${i+1}</td>
+      <td style="font-weight:500;">${c}</td>
+      <td><span style="font-size:12px;color:${cont?'#1a6b3a':'#991b1b'}">${cont?'Oui':'Non'}</span></td>
+      <td><span style="font-size:12px;color:${repondu.includes(c)?'#1a6b3a':'#991b1b'}">${repondu.includes(c)?'Oui':'Non'}</span></td>
+      <td><span class="status-pill" style="background:${s.bg};color:${s.color};">${s.label}</span></td>
+    </tr>`;
+  }).join('');
+}
+renderTable(identifiees);
+
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gridColor=isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)';
+const labelColor=isDark?'#888':'#666';
+
+new Chart(document.getElementById('pieChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Ont répondu','Sans réponse','Non contactées'],
+    datasets:[{
+      data:[17,11,21],
+      backgroundColor:['#1a6b3a','#b45309','#991b1b'],
+      borderWidth:3,
+      borderColor:isDark?'#222220':'#fff',
+      hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    cutout:'68%',
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} communes`}}
+    }
+  }
+});
+
+new Chart(document.getElementById('barChart'),{
+  type:'bar',
+  data:{
+    labels:['Identifiées','Contactées','Ont répondu'],
+    datasets:[{
+      data:[49,28,17],
+      backgroundColor:['#1a3a6b','#0a5a4a','#1a6b3a'],
+      borderRadius:6,
+      borderSkipped:false,
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} communes`}}},
+    scales:{
+      x:{grid:{color:gridColor},ticks:{color:labelColor,font:{size:12}}},
+      y:{grid:{color:gridColor},ticks:{color:labelColor,font:{size:12},stepSize:10},beginAtZero:true,max:55}
+    }
+  }
+});
+</script>
